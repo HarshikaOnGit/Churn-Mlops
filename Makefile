@@ -17,3 +17,24 @@ train: ## Prepare the data and train the model
 
 # These targets are commands, not files: always run them.
 .PHONY: help install data train
+# lint only reports; format fixes what can be fixed automatically.
+lint: ## Check style and common bugs
+    uv run ruff check .
+    uv run ruff format --check .   # --check: list the files to reformat, change nothing
+
+format: ## Fix style automatically
+    uv run ruff check --fix .      # --fix: apply the safe fixes (import order...)
+    uv run ruff format .           # rewrite the layout of every file
+
+test: ## Run the test suite
+    uv run pytest                  # the configuration is in pyproject.toml# lint only reports; format fixes what can be fixed automatically.
+lint: ## Check style and common bugs
+    uv run ruff check .
+    uv run ruff format --check .   # --check: list the files to reformat, change nothing
+
+format: ## Fix style automatically
+    uv run ruff check --fix .      # --fix: apply the safe fixes (import order...)
+    uv run ruff format .           # rewrite the layout of every file
+
+test: ## Run the test suite
+    uv run pytest                  # the configuration is in pyproject.toml

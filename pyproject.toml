@@ -1,21 +1,22 @@
-[project]
-name = "churn-mlops"
-version = "0.1.0"
-description = "Customer churn prediction: reference project of the 24-hour MLOps course"
-readme = "README.md"
-requires-python = ">=3.11,<3.14"
-dependencies = [
-    "joblib>=1.4",
-    "numpy>=1.26",
-    "pandas>=2.2",
-    "pandera>=0.24",
-    "pyyaml>=6.0",
-    "scikit-learn>=1.5",
+[tool.ruff]
+line-length = 100
+target-version = "py311"           # the oldest Python allowed by requires-python
+# Kevin's notebook is kept as history, not maintained: never lint or "fix" it.
+# force-exclude: the exclusion also applies to the files pre-commit passes to ruff.
+extend-exclude = ["notebooks"]
+force-exclude = true
+
+[tool.ruff.lint]
+# E/F: pycodestyle and pyflakes (errors, unused names), I: sorted imports, B: bugbear
+# (likely bugs), UP: modern syntax, SIM: simplifications.
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]              # where pytest looks for tests
+addopts = "-q"                     # quiet output: one dot per test
+# Warnings from third-party libraries we cannot fix; our own warnings still show.
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::FutureWarning",
+    "ignore:Using `httpx` with `starlette.testclient`",
 ]
-
-[build-system]
-requires = ["setuptools>=69"]
-build-backend = "setuptools.build_meta"
-
-[tool.setuptools.packages.find]
-where = ["src"]
