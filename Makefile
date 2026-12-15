@@ -3,38 +3,28 @@
 .DEFAULT_GOAL := help
 
 help: ## List the available commands
-    @grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-12s %s\n", $$1, $$2}'
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-12s %s\n", $$1, $$2}'
 
 install: ## Create the virtual environment
-    uv sync
+	uv sync
 
 data: ## Generate the raw dataset (stands in for the CRM export)
-    uv run python -m churn.data --n 5000 --seed 42 --out data/raw/customers.csv
+	uv run python -m churn.data --n 5000 --seed 42 --out data/raw/customers.csv
 
-train: ## Prepare the data and train the model
-    uv run python -m churn.prepare
-    uv run python -m churn.train
+pipeline: ## Run the DVC pipeline
+	uv run dvc repro
+	uv run dvc metrics show
 
 # These targets are commands, not files: always run them.
-.PHONY: help install data train
+.PHONY: help install data pipeline
 # lint only reports; format fixes what can be fixed automatically.
 lint: ## Check style and common bugs
-    uv run ruff check .
-    uv run ruff format --check .   # --check: list the files to reformat, change nothing
+	uv run ruff check .
+	uv run ruff format --check .   # --check: list the files to reformat, change nothing
 
 format: ## Fix style automatically
-    uv run ruff check --fix .      # --fix: apply the safe fixes (import order...)
-    uv run ruff format .           # rewrite the layout of every file
+	uv run ruff check --fix .      # --fix: apply the safe fixes (import order...)
+	uv run ruff format .           # rewrite the layout of every file
 
 test: ## Run the test suite
-    uv run pytest                  # the configuration is in pyproject.toml# lint only reports; format fixes what can be fixed automatically.
-lint: ## Check style and common bugs
-    uv run ruff check .
-    uv run ruff format --check .   # --check: list the files to reformat, change nothing
-
-format: ## Fix style automatically
-    uv run ruff check --fix .      # --fix: apply the safe fixes (import order...)
-    uv run ruff format .           # rewrite the layout of every file
-
-test: ## Run the test suite
-    uv run pytest                  # the configuration is in pyproject.toml
+	uv run pytest                  # the configuration is in pyproject.toml
