@@ -44,10 +44,13 @@ stages:
       size: 5157
     - path: src/churn/train.py
       hash: md5
-      md5: 9aeb9a24495d886b9f9689208c1db584
-      size: 1664
+      md5: 399d1efb4d3b2fdb8b583f74664ef462
+      size: 5352
     params:
       params.yaml:
+        mlflow:
+          experiment: churn
+          model_name: churn-classifier
         seed: 42
         train:
           model: random_forest
@@ -58,6 +61,10 @@ stages:
             max_depth: 8
             min_samples_leaf: 5
     outs:
+    - path: models/metadata.json
+      hash: md5
+      md5: cddebfc08947440ad0c1d3d9ee8b3b1e
+      size: 503
     - path: models/model.joblib
       hash: md5
       md5: 89c55f78a53842f0f08a3bfabad44a60
@@ -75,8 +82,8 @@ stages:
       size: 4091810
     - path: src/churn/evaluate.py
       hash: md5
-      md5: 3e3a42d9deacaf8d7b41b5517a9300ef
-      size: 2279
+      md5: b70a8662a8a45f79e961a065a376eea0
+      size: 3537
     params:
       params.yaml:
         evaluate:
