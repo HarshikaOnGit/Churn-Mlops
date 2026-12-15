@@ -28,3 +28,6 @@ format: ## Fix style automatically
 
 test: ## Run the test suite
 	uv run pytest                  # the configuration is in pyproject.toml
+
+mlflow-ui: ## Open the MLflow UI on http://localhost:5000
+	uv run mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
