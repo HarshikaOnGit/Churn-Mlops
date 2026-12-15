@@ -31,3 +31,6 @@ test: ## Run the test suite
 
 mlflow-ui: ## Open the MLflow UI on http://localhost:5000
 	uv run mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
+
+tune: ## Hyperparameter search with Optuna (20 trials)
+	uv run python -m churn.tune --trials 20
