@@ -15,7 +15,7 @@ train:
     max_depth: 8                # maximum depth of each tree
     min_samples_leaf: 5
 evaluate:
-  threshold: 0.5
+  threshold: 0.4
   min_roc_auc: 0.75        # at least 5 customers in each leaf
 
 mlflow:
