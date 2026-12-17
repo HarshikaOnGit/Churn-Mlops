@@ -21,14 +21,16 @@ WORKDIR /app
 COPY pyproject.toml uv.lock ./
 # --frozen: exactly uv.lock; --no-dev: no pytest or ruff; --no-install-project: only the
 # third-party packages for now (our code is not copied yet).
-RUN uv sync --frozen --no-dev --no-install-project
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --frozen --no-dev --no-install-project
 
 # Then the code (changes often, so it comes last).
 COPY README.md ./
 COPY src ./src
 # Install our package itself; --no-editable copies it into the venv, so the runtime
 # stage needs the venv only, not the source folder.
-RUN uv sync --frozen --no-dev --no-editable
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --frozen --no-dev --no-editable
 
 # ---- Stage 2: the runtime image --------------------------------------------------
 # A fresh image: uv, caches and build files of stage 1 are left behind.
