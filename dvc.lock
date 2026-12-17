@@ -5,8 +5,8 @@ stages:
     deps:
     - path: data/raw/customers.csv
       hash: md5
-      md5: 9006d1924cf0f7dacc4f1a5eedb22610
-      size: 319495
+      md5: 32310455cb8eddecaea225deaa6c04b2
+      size: 330710
     - path: src/churn/prepare.py
       hash: md5
       md5: f3dfd85bbe0f36f6541b38baa49103b1
@@ -25,19 +25,19 @@ stages:
     outs:
     - path: data/processed/test.csv
       hash: md5
-      md5: f5e38419900ee81617c9596aa382f41c
-      size: 63778
+      md5: f86377f92ac31c3eb6c6402540497f03
+      size: 65585
     - path: data/processed/train.csv
       hash: md5
-      md5: 3f138d10b47ff00bb2c88ed87a45fcef
-      size: 254287
+      md5: 69268617f60550df6297122c035d7a45
+      size: 263624
   train:
     cmd: python -m churn.train
     deps:
     - path: data/processed/train.csv
       hash: md5
-      md5: 3f138d10b47ff00bb2c88ed87a45fcef
-      size: 254287
+      md5: 69268617f60550df6297122c035d7a45
+      size: 263624
     - path: src/churn/features.py
       hash: md5
       md5: 1b0cebaad7b353c774fc60b37c6998d0
@@ -63,22 +63,22 @@ stages:
     outs:
     - path: models/metadata.json
       hash: md5
-      md5: 280923abe88d6229a30e1d488cdd007f
+      md5: a24e49d96f4531eaf39b971fb3d89347
       size: 509
     - path: models/model.joblib
       hash: md5
-      md5: fedd55ff76100197c6300778dccfbb00
+      md5: 23a117b3f49e0572c3b202d0183fea97
       size: 4833
   evaluate:
     cmd: python -m churn.evaluate
     deps:
     - path: data/processed/test.csv
       hash: md5
-      md5: f5e38419900ee81617c9596aa382f41c
-      size: 63778
+      md5: f86377f92ac31c3eb6c6402540497f03
+      size: 65585
     - path: models/model.joblib
       hash: md5
-      md5: fedd55ff76100197c6300778dccfbb00
+      md5: 23a117b3f49e0572c3b202d0183fea97
       size: 4833
     - path: src/churn/evaluate.py
       hash: md5
@@ -92,5 +92,5 @@ stages:
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: 69ed9633d56af794dc2ab4651bce4c21
-      size: 110
+      md5: 5736067c798950bf06164d19cad719e0
+      size: 111
